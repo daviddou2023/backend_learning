@@ -4,6 +4,7 @@ celery_app = Celery(
     "demo", # 应用名称用于标识 Celery 应用
     broker="redis://redis:6379/0", # 消息代理的地址，生产者把任务消息发到这里
     backend="redis://redis:6379/1", # 结果后端的地址，任务执行结果存在这里
+    include=["app.tasks"],
 )
 
 celery_app.conf.update(
